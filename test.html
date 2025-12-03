@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Visualizaciones - Blog Técnico</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .test-section {
+            background: #fff;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        .test-section h2 {
+            color: #3498db;
+            margin-bottom: 1rem;
+        }
+        .canvas-wrapper {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">🧪 Prueba de Visualizaciones</h1>
+            <p class="header__subtitle">Verificación de gráficos Canvas y funcionalidad</p>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul class="navbar__menu">
+                <li><a href="index.html" class="navbar__link">Inicio</a></li>
+                <li><a href="test.html" class="navbar__link active">Pruebas</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <div class="test-section">
+                <h2>✅ Prueba 1: Grafo No Dirigido (Post 1)</h2>
+                <p>Se debe mostrar un grafo con 5 nodos (A, B, C, D, E) y sus conexiones:</p>
+                <div class="canvas-wrapper">
+                    <canvas id="testCanvas1" width="600" height="400" style="border: 1px solid #bdc3c7;"></canvas>
+                </div>
+                <details>
+                    <summary>Ver conexiones</summary>
+                    <pre><code>Vértices: A, B, C, D, E
+Aristas: (A,B), (B,C), (B,D), (C,D), (D,E), (A,C)
+Grados: A=2, B=3, C=3, D=3, E=1</code></pre>
+                </details>
+            </div>
+
+            <div class="test-section">
+                <h2>✅ Prueba 2: Comparación Lista vs Matriz (Post 2)</h2>
+                <p>Se debe mostrar lado a lado la lista de adyacencia y la matriz de adyacencia:</p>
+                <div class="canvas-wrapper">
+                    <canvas id="testCanvas2" width="700" height="450" style="border: 1px solid #bdc3c7;"></canvas>
+                </div>
+            </div>
+
+            <div class="test-section">
+                <h2>✅ Prueba 3: BFS vs DFS (Post 3)</h2>
+                <p>Se debe mostrar el orden de recorrido de BFS y DFS:</p>
+                <div class="canvas-wrapper">
+                    <canvas id="testCanvas3" width="700" height="500" style="border: 1px solid #bdc3c7;"></canvas>
+                </div>
+            </div>
+
+            <div class="test-section">
+                <h2>🧪 Prueba 4: Funcionalidad JavaScript</h2>
+                <div>
+                    <h3>Menú Responsivo</h3>
+                    <p>✅ Menú hamburguesa en dispositivos móviles (&lt;768px)</p>
+                    
+                    <h3>Botón Scroll To Top</h3>
+                    <p>✅ Botón debe aparecer cuando scrolleas hacia abajo (scroll down para verlo)</p>
+                    
+                    <h3>Tabla de Contenidos</h3>
+                    <p>✅ Se genera automáticamente en posts (ver post1.html, post2.html, post3.html)</p>
+                    
+                    <h3>Copiar Código</h3>
+                    <p>✅ Botones de copiar en bloques de código (hover sobre código para verlo)</p>
+                </div>
+            </div>
+
+            <div class="test-section" style="background: #e8f4f8; border-left-color: #2ecc71;">
+                <h2>✅ Checklist del Proyecto</h2>
+                <ul style="list-style: none; padding: 0;">
+                    <li>✅ Estructura HTML5 semántica</li>
+                    <li>✅ CSS responsivo (3 breakpoints)</li>
+                    <li>✅ 3 Posts técnicos completos</li>
+                    <li>✅ Navegación funcional</li>
+                    <li>✅ Visualizaciones Canvas</li>
+                    <li>✅ Código de ejemplo en Python</li>
+                    <li>✅ Tablas comparativas</li>
+                    <li>✅ Interactividad JavaScript</li>
+                    <li>✅ Diseño profesional</li>
+                    <li>✅ README.md documentado</li>
+                    <li>✅ .gitignore configurado</li>
+                    <li>✅ Preparado para Git/GitHub</li>
+                </ul>
+            </div>
+
+            <div class="test-section">
+                <h2>📚 Enlaces a Posts</h2>
+                <ul style="font-size: 1.1rem;">
+                    <li><a href="posts/post1.html">📖 Post 1: Introducción a los Grafos</a></li>
+                    <li><a href="posts/post2.html">📖 Post 2: Representación de Grafos</a></li>
+                    <li><a href="posts/post3.html">📖 Post 3: Algoritmos de Recorrido</a></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Blog Técnico de Grafos. Creado por <strong>Fernando López</strong></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Prueba 1: Grafo no dirigido
+        function drawTestGraph1() {
+            const canvas = document.getElementById('testCanvas1');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            const nodes = {
+                'A': { x: 100, y: 80 },
+                'B': { x: 200, y: 150 },
+                'C': { x: 300, y: 100 },
+                'D': { x: 350, y: 250 },
+                'E': { x: 450, y: 180 }
+            };
+            
+            const edges = [
+                ['A', 'B'], ['B', 'C'], ['B', 'D'],
+                ['C', 'D'], ['D', 'E'], ['A', 'C']
+            ];
+            
+            // Aristas
+            ctx.strokeStyle = '#2c3e50';
+            ctx.lineWidth = 2;
+            edges.forEach(([start, end]) => {
+                const s = nodes[start];
+                const e = nodes[end];
+                ctx.beginPath();
+                ctx.moveTo(s.x, s.y);
+                ctx.lineTo(e.x, e.y);
+                ctx.stroke();
+            });
+            
+            // Nodos
+            Object.entries(nodes).forEach(([label, pos]) => {
+                ctx.fillStyle = '#3498db';
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, 25, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.strokeStyle = '#2980b9';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 16px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(label, pos.x, pos.y);
+            });
+        }
+        
+        // Prueba 2: Comparación
+        function drawTestGraph2() {
+            const canvas = document.getElementById('testCanvas2');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Título
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 14px Arial';
+            ctx.fillText('Lista de Adyacencia', 50, 25);
+            ctx.fillText('Matriz de Adyacencia', 380, 25);
+            
+            // Lista
+            const list = ['A: [B,C]', 'B: [A,C,D]', 'C: [A,B,D]', 'D: [B,C,E]', 'E: [D]'];
+            ctx.font = '12px monospace';
+            ctx.fillStyle = '#2c3e50';
+            list.forEach((line, i) => ctx.fillText(line, 50, 60 + i * 30));
+            
+            // Matriz
+            const matrix = [
+                [0,1,1,0,0],
+                [1,0,1,1,0],
+                [1,1,0,1,0],
+                [0,1,1,0,1],
+                [0,0,0,1,0]
+            ];
+            
+            const labels = ['A','B','C','D','E'];
+            const cellSize = 35;
+            
+            ctx.font = 'bold 11px Arial';
+            labels.forEach((l, i) => {
+                ctx.textAlign = 'center';
+                ctx.fillText(l, 390 + i * cellSize, 50);
+                ctx.fillText(l, 360, 80 + i * cellSize);
+            });
+            
+            ctx.font = '12px Arial';
+            matrix.forEach((row, i) => {
+                row.forEach((val, j) => {
+                    const x = 390 + j * cellSize;
+                    const y = 80 + i * cellSize;
+                    
+                    ctx.strokeStyle = '#95a5a6';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(x - cellSize/2, y - cellSize/2, cellSize, cellSize);
+                    
+                    if (val === 1) {
+                        ctx.fillStyle = '#e8f4f8';
+                        ctx.fillRect(x - cellSize/2, y - cellSize/2, cellSize, cellSize);
+                    }
+                    
+                    ctx.fillStyle = '#2c3e50';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(val, x, y);
+                });
+            });
+        }
+        
+        // Prueba 3: BFS vs DFS
+        function drawTestGraph3() {
+            const canvas = document.getElementById('testCanvas3');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // BFS
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 14px Arial';
+            ctx.fillText('BFS: A → B → C → D → E', 50, 25);
+            
+            const nodesBFS = {
+                'A': { x: 100, y: 100 }, 'B': { x: 200, y: 150 },
+                'C': { x: 300, y: 100 }, 'D': { x: 350, y: 250 },
+                'E': { x: 450, y: 180 }
+            };
+            
+            drawGraphOnCanvas(ctx, nodesBFS, ['A','B','C','D','E'], '#3498db', '#2980b9');
+            
+            // DFS
+            ctx.font = 'bold 14px Arial';
+            ctx.fillText('DFS: A → B → D → E → C', 50, 350);
+            
+            const nodesDFS = {
+                'A': { x: 100, y: 400 }, 'B': { x: 200, y: 450 },
+                'C': { x: 300, y: 400 }, 'D': { x: 350, y: 450 },
+                'E': { x: 450, y: 430 }
+            };
+            
+            drawGraphOnCanvas(ctx, nodesDFS, ['A','B','D','E','C'], '#e74c3c', '#c0392b');
+        }
+        
+        function drawGraphOnCanvas(ctx, nodes, order, fillColor, strokeColor) {
+            const edges = [['A','B'],['B','C'],['B','D'],['C','D'],['D','E'],['A','C']];
+            
+            ctx.strokeStyle = '#95a5a6';
+            ctx.lineWidth = 2;
+            edges.forEach(([s,e]) => {
+                const start = nodes[s];
+                const end = nodes[e];
+                ctx.beginPath();
+                ctx.moveTo(start.x, start.y);
+                ctx.lineTo(end.x, end.y);
+                ctx.stroke();
+            });
+            
+            order.forEach((label, index) => {
+                const pos = nodes[label];
+                ctx.fillStyle = fillColor;
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, 20, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.strokeStyle = strokeColor;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 12px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(label, pos.x, pos.y - 6);
+                
+                ctx.font = 'bold 9px Arial';
+                ctx.fillText(`(${index+1})`, pos.x, pos.y + 7);
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            drawTestGraph1();
+            drawTestGraph2();
+            drawTestGraph3();
+        });
+    </script>
+</body>
+</html>

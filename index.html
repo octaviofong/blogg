@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Técnico: Grafos en Ciencia de Datos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">📊 Grafos en Ciencia de Datos</h1>
+            <p class="header__subtitle">Explora la estructura de datos fundamental en algoritmos y análisis de redes</p>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul class="navbar__menu">
+                <li><a href="index.html" class="navbar__link active">Inicio</a></li>
+                <li><a href="posts/post1.html" class="navbar__link">Introducción</a></li>
+                <li><a href="posts/post2.html" class="navbar__link">Representación</a></li>
+                <li><a href="posts/post3.html" class="navbar__link">Algoritmos</a></li>
+            </ul>
+            <button class="navbar__toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <section class="hero">
+                <h2>Bienvenido al Blog de Grafos</h2>
+                <p>Aprende sobre una de las estructuras de datos más importantes en la computación. Los grafos son fundamentales para modelar relaciones, redes sociales, mapas de rutas, sistemas de recomendación y mucho más.</p>
+                <button class="btn btn--primary" onclick="document.querySelector('#posts').scrollIntoView({behavior: 'smooth'})">Explorar Posts</button>
+            </section>
+
+            <section class="features">
+                <h3>¿Qué aprenderás?</h3>
+                <div class="features__grid">
+                    <div class="feature-card">
+                        <h4>📚 Conceptos Fundamentales</h4>
+                        <p>Entiende qué son los grafos, vértices, aristas y los diferentes tipos de grafos.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>🏗️ Representaciones</h4>
+                        <p>Aprende cómo representar grafos en memoria: matrices y listas de adyacencia.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4>⚙️ Algoritmos</h4>
+                        <p>Domina los algoritmos fundamentales: BFS, DFS y más técnicas de recorrido.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="posts" id="posts">
+                <h3>Posts Destacados</h3>
+                <div class="posts__grid">
+                    <article class="post-preview">
+                        <div class="post-preview__header">
+                            <span class="post-preview__badge">Principiante</span>
+                            <h4><a href="posts/post1.html">Introducción a los Grafos</a></h4>
+                        </div>
+                        <p>Descubre qué son los grafos, los conceptos clave como vértices y aristas, y los diferentes tipos de grafos que existen.</p>
+                        <a href="posts/post1.html" class="btn btn--secondary">Leer más →</a>
+                    </article>
+
+                    <article class="post-preview">
+                        <div class="post-preview__header">
+                            <span class="post-preview__badge">Intermedio</span>
+                            <h4><a href="posts/post2.html">Representación de Grafos</a></h4>
+                        </div>
+                        <p>Explora dos formas principales de representar grafos en memoria y aprende cuándo usar cada una.</p>
+                        <a href="posts/post2.html" class="btn btn--secondary">Leer más →</a>
+                    </article>
+
+                    <article class="post-preview">
+                        <div class="post-preview__header">
+                            <span class="post-preview__badge">Intermedio</span>
+                            <h4><a href="posts/post3.html">Algoritmos Fundamentales de Recorrido</a></h4>
+                        </div>
+                        <p>Aprende BFS y DFS, los algoritmos más importantes para traversar grafos con aplicaciones reales.</p>
+                        <a href="posts/post3.html" class="btn btn--secondary">Leer más →</a>
+                    </article>
+                </div>
+            </section>
+
+            <section class="cta">
+                <h3>¿Listo para aprender?</h3>
+                <p>Comienza con la introducción a los grafos y construye tu comprensión de una estructura de datos esencial.</p>
+                <a href="posts/post1.html" class="btn btn--primary btn--large">Comenzar ahora</a>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Blog Técnico de Grafos. Creado por <strong>Fernando López</strong></p>
+            <p>
+                <a href="https://github.com/fernandojoselopez2552" target="_blank" rel="noopener noreferrer">GitHub</a> |
+                <a href="https://github.com/fernandojoselopez2552/blog-grafos" target="_blank" rel="noopener noreferrer">Repositorio</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

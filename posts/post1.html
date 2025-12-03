@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducción a los Grafos - Blog Técnico</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">📊 Grafos en Ciencia de Datos</h1>
+            <p class="header__subtitle">Explora la estructura de datos fundamental en algoritmos y análisis de redes</p>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul class="navbar__menu">
+                <li><a href="../index.html" class="navbar__link">Inicio</a></li>
+                <li><a href="post1.html" class="navbar__link active">Introducción</a></li>
+                <li><a href="post2.html" class="navbar__link">Representación</a></li>
+                <li><a href="post3.html" class="navbar__link">Algoritmos</a></li>
+            </ul>
+            <button class="navbar__toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <article class="article">
+                <header class="article__header">
+                    <h1>Introducción a los Grafos</h1>
+                    <p class="article__meta">📅 Publicado el 3 de diciembre de 2025 • 📖 Lectura: 8 minutos • 🏷️ Principiante</p>
+                </header>
+
+                <section class="article__section">
+                    <h2>¿Qué es un Grafo?</h2>
+                    <p>Un <strong>grafo</strong> es una estructura de datos abstracta que representa las relaciones entre objetos. Formalmente, un grafo <em>G</em> se define como un par ordenado G = (V, E) donde:</p>
+                    <ul>
+                        <li><strong>V</strong> es un conjunto de <strong>vértices</strong> (también llamados nodos)</li>
+                        <li><strong>E</strong> es un conjunto de <strong>aristas</strong> (también llamadas edges), donde cada arista conecta dos vértices</li>
+                    </ul>
+                    <p>Los grafos son una herramienta fundamental en ciencia de la computación para modelar problemas del mundo real, desde redes sociales hasta sistemas de transporte.</p>
+                </section>
+
+                <section class="article__section">
+                    <h2>Conceptos Clave</h2>
+                    
+                    <h3>Vértices (Nodos)</h3>
+                    <p>Un <strong>vértice</strong> es una entidad individual en el grafo. Por ejemplo, en una red social, cada usuario es un vértice. En un mapa, cada ciudad es un vértice.</p>
+
+                    <h3>Aristas (Edges)</h3>
+                    <p>Una <strong>arista</strong> es una conexión entre dos vértices. Representa una relación o una conexión entre dos entidades. En una red social, una amistad entre dos usuarios es una arista. En un mapa, una carretera entre dos ciudades es una arista.</p>
+
+                    <h3>Grado de un Vértice</h3>
+                    <p>El <strong>grado</strong> de un vértice es el número de aristas conectadas a él. En un grafo no dirigido, es simplemente el conteo de aristas incidentes.</p>
+
+                    <h3>Camino (Path)</h3>
+                    <p>Un <strong>camino</strong> es una secuencia de vértices donde cada vértice consecutivo está conectado por una arista. La <strong>longitud del camino</strong> es el número de aristas en el camino.</p>
+
+                    <h3>Ciclo</h3>
+                    <p>Un <strong>ciclo</strong> es un camino que comienza y termina en el mismo vértice, sin repetir ningún vértice intermedio.</p>
+                </section>
+
+                <section class="article__section">
+                    <h2>Tipos de Grafos</h2>
+
+                    <h3>1. Grafos No Dirigidos</h3>
+                    <p>En un grafo <strong>no dirigido</strong>, las aristas no tienen dirección. La relación es simétrica: si hay una arista entre A y B, entonces hay una relación bidireccional. Las aristas se representan simplemente como líneas.</p>
+                    <p><strong>Ejemplo:</strong> Red de amigos en redes sociales (la amistad es mutua).</p>
+
+                    <h3>2. Grafos Dirigidos</h3>
+                    <p>En un grafo <strong>dirigido</strong> (o digrafo), las aristas tienen una dirección específica. Se representa con una flecha que va de un vértice a otro. La relación es unidireccional.</p>
+                    <p><strong>Ejemplo:</strong> Relaciones de seguimiento en Twitter (puedes seguir a alguien sin que te siga).</p>
+
+                    <h3>3. Grafos Ponderados</h3>
+                    <p>En un grafo <strong>ponderado</strong>, cada arista tiene un peso o valor asociado. Este peso puede representar distancia, costo, capacidad, etc.</p>
+                    <p><strong>Ejemplo:</strong> Un mapa de carreteras donde el peso es la distancia entre ciudades.</p>
+
+                    <h3>4. Grafos Desconectados</h3>
+                    <p>Un grafo es <strong>desconectado</strong> si hay vértices que no tienen un camino entre ellos. Un grafo es <strong>conectado</strong> si hay un camino entre cualquier par de vértices.</p>
+
+                    <h3>5. Árboles</h3>
+                    <p>Un <strong>árbol</strong> es un grafo conexo acíclico. Es un caso especial de un grafo que es muy importante en la computación (estructuras de datos binarias, sistemas de carpetas, etc.).</p>
+                </section>
+
+                <section class="article__section">
+                    <h2>Visualización: Grafo No Dirigido con 5 Nodos</h2>
+                    <p>A continuación, se muestra un grafo no dirigido simple con 5 nodos. Observa cómo los nodos se conectan entre sí a través de aristas sin dirección:</p>
+                    
+                    <div class="canvas-container">
+                        <canvas id="graphCanvas" width="600" height="400"></canvas>
+                        <p class="canvas-description">Grafo no dirigido: A-B-C-D-E con conexiones adicionales</p>
+                    </div>
+
+                    <div class="code-block">
+                        <h4>Descripción del Grafo:</h4>
+                        <pre><code>Vértices: {A, B, C, D, E}
+
+Aristas: {
+  (A, B),
+  (B, C),
+  (B, D),
+  (C, D),
+  (D, E),
+  (A, C)
+}
+
+Grados:
+- A: grado 2 (conectado a B y C)
+- B: grado 3 (conectado a A, C y D)
+- C: grado 3 (conectado a A, B y D)
+- D: grado 3 (conectado a B, C y E)
+- E: grado 1 (conectado a D)</code></pre>
+                    </div>
+                </section>
+
+                <section class="article__section">
+                    <h2>Aplicaciones Prácticas de los Grafos</h2>
+                    <ul>
+                        <li><strong>Redes Sociales:</strong> Modelar usuarios y relaciones de amistad</li>
+                        <li><strong>Sistemas de Recomendación:</strong> Encontrar usuarios o productos similares</li>
+                        <li><strong>Navegación GPS:</strong> Encontrar la ruta más corta entre dos ubicaciones</li>
+                        <li><strong>Análisis de Redes de Computadoras:</strong> Entender la topología y el flujo de datos</li>
+                        <li><strong>Programación y Compiladores:</strong> Análisis de dependencias y ejecución de tareas</li>
+                        <li><strong>Biología:</strong> Redes de interacción de proteínas</li>
+                        <li><strong>Logística:</strong> Optimización de rutas de entrega</li>
+                    </ul>
+                </section>
+
+                <section class="article__section">
+                    <h2>Complejidad de Espacio y Tiempo</h2>
+                    <p>La eficiencia de los algoritmos sobre grafos depende de cómo representes el grafo. En los próximos posts, compararemos diferentes representaciones y sus implicaciones.</p>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Operación</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Insertar vértice</td>
+                                <td>Agregar un nuevo nodo al grafo</td>
+                            </tr>
+                            <tr>
+                                <td>Insertar arista</td>
+                                <td>Conectar dos vértices existentes</td>
+                            </tr>
+                            <tr>
+                                <td>Verificar adyacencia</td>
+                                <td>Comprobar si dos vértices están conectados</td>
+                            </tr>
+                            <tr>
+                                <td>Obtener vecinos</td>
+                                <td>Obtener todos los vértices adyacentes a uno dado</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="article__section">
+                    <h2>Puntos Clave</h2>
+                    <div class="highlight-box">
+                        <ul>
+                            <li>✅ Un grafo es una estructura de datos que representa relaciones entre objetos</li>
+                            <li>✅ Los grafos se componen de vértices (nodos) y aristas (conexiones)</li>
+                            <li>✅ Existen diferentes tipos de grafos: dirigidos, no dirigidos, ponderados, etc.</li>
+                            <li>✅ Los grafos tienen aplicaciones prácticas en diversas áreas</li>
+                            <li>✅ La representación elegida afecta la eficiencia de los algoritmos</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="article__navigation">
+                    <div class="nav-button nav-button--prev">
+                        <a href="../index.html">← Volver a Inicio</a>
+                    </div>
+                    <div class="nav-button nav-button--next">
+                        <a href="post2.html">Siguiente: Representación de Grafos →</a>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Blog Técnico de Grafos. Creado por <strong>Fernando López</strong></p>
+            <p>
+                <a href="https://github.com/fernandojoselopez2552" target="_blank" rel="noopener noreferrer">GitHub</a> |
+                <a href="https://github.com/fernandojoselopez2552/blog-grafos" target="_blank" rel="noopener noreferrer">Repositorio</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        // Dibujar grafo no dirigido con 5 nodos
+        function drawGraph() {
+            const canvas = document.getElementById('graphCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Limpiar canvas
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Definir posiciones de los nodos
+            const nodes = {
+                'A': { x: 100, y: 80 },
+                'B': { x: 200, y: 150 },
+                'C': { x: 300, y: 100 },
+                'D': { x: 350, y: 250 },
+                'E': { x: 450, y: 180 }
+            };
+            
+            // Aristas: (A,B), (B,C), (B,D), (C,D), (D,E), (A,C)
+            const edges = [
+                ['A', 'B'],
+                ['B', 'C'],
+                ['B', 'D'],
+                ['C', 'D'],
+                ['D', 'E'],
+                ['A', 'C']
+            ];
+            
+            // Dibujar aristas
+            ctx.strokeStyle = '#2c3e50';
+            ctx.lineWidth = 2;
+            edges.forEach(([start, end]) => {
+                const startNode = nodes[start];
+                const endNode = nodes[end];
+                ctx.beginPath();
+                ctx.moveTo(startNode.x, startNode.y);
+                ctx.lineTo(endNode.x, endNode.y);
+                ctx.stroke();
+            });
+            
+            // Dibujar nodos
+            Object.entries(nodes).forEach(([label, pos]) => {
+                // Círculo del nodo
+                ctx.fillStyle = '#3498db';
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, 25, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                // Borde del nodo
+                ctx.strokeStyle = '#2980b9';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                // Texto (etiqueta)
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 16px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(label, pos.x, pos.y);
+            });
+        }
+        
+        // Ejecutar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', drawGraph);
+    </script>
+</body>
+</html>

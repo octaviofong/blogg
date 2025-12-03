@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Representación de Grafos - Blog Técnico</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">📊 Grafos en Ciencia de Datos</h1>
+            <p class="header__subtitle">Explora la estructura de datos fundamental en algoritmos y análisis de redes</p>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul class="navbar__menu">
+                <li><a href="../index.html" class="navbar__link">Inicio</a></li>
+                <li><a href="post1.html" class="navbar__link">Introducción</a></li>
+                <li><a href="post2.html" class="navbar__link active">Representación</a></li>
+                <li><a href="post3.html" class="navbar__link">Algoritmos</a></li>
+            </ul>
+            <button class="navbar__toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <article class="article">
+                <header class="article__header">
+                    <h1>Representación de Grafos</h1>
+                    <p class="article__meta">📅 Publicado el 3 de diciembre de 2025 • 📖 Lectura: 10 minutos • 🏷️ Intermedio</p>
+                </header>
+
+                <section class="article__section">
+                    <h2>Introducción</h2>
+                    <p>Una de las decisiones más importantes al trabajar con grafos es <strong>cómo representarlos en memoria</strong>. Existen varias formas de hacerlo, cada una con ventajas y desventajas en términos de eficiencia de espacio y tiempo. Las dos representaciones más comunes son:</p>
+                    <ul>
+                        <li><strong>Lista de Adyacencia:</strong> Eficiente en espacio para grafos dispersos</li>
+                        <li><strong>Matriz de Adyacencia:</strong> Eficiente en tiempo para consultar aristas</li>
+                    </ul>
+                </section>
+
+                <section class="article__section">
+                    <h2>1. Lista de Adyacencia</h2>
+                    <p>Una <strong>lista de adyacencia</strong> representa un grafo como un conjunto de listas. Para cada vértice, se mantiene una lista de sus vértices adyacentes (vecinos).</p>
+
+                    <h3>Estructura</h3>
+                    <p>Cada entrada en la estructura es un vértice, y su valor es una lista de todos los vértices a los que se conecta.</p>
+
+                    <div class="code-block">
+                        <h4>Ejemplo en Python:</h4>
+                        <pre><code># Lista de adyacencia usando diccionario
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'C', 'D'],
+    'C': ['A', 'B', 'D'],
+    'D': ['B', 'C', 'E'],
+    'E': ['D']
+}
+
+# Acceder a vecinos de un nodo
+print(graph['A'])  # Output: ['B', 'C']
+print(graph['D'])  # Output: ['B', 'C', 'E']</code></pre>
+                    </div>
+
+                    <h3>Ventajas</h3>
+                    <ul>
+                        <li>✅ <strong>Uso eficiente de espacio:</strong> Solo se almacenan las aristas que existen. Complejidad espacial: O(V + E)</li>
+                        <li>✅ <strong>Iteración eficiente:</strong> Es muy rápido iterar sobre los vecinos de un nodo</li>
+                        <li>✅ <strong>Ideal para grafos dispersos:</strong> Si el número de aristas es mucho menor que V²</li>
+                    </ul>
+
+                    <h3>Desventajas</h3>
+                    <ul>
+                        <li>❌ <strong>Consulta lenta de aristas:</strong> Verificar si existe una arista (A,B) requiere buscar en la lista de A, O(grado de A)</li>
+                        <li>❌ <strong>Acceso menos uniforme:</strong> El tiempo de acceso depende del tamaño de la lista</li>
+                    </ul>
+
+                    <h3>Complejidad</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Operación</th>
+                                <th>Complejidad Temporal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Insertar vértice</td>
+                                <td>O(1)</td>
+                            </tr>
+                            <tr>
+                                <td>Insertar arista</td>
+                                <td>O(1)</td>
+                            </tr>
+                            <tr>
+                                <td>Eliminar arista</td>
+                                <td>O(grado del vértice)</td>
+                            </tr>
+                            <tr>
+                                <td>Verificar adyacencia</td>
+                                <td>O(grado del vértice)</td>
+                            </tr>
+                            <tr>
+                                <td>Obtener todos los vecinos</td>
+                                <td>O(grado del vértice)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="article__section">
+                    <h2>2. Matriz de Adyacencia</h2>
+                    <p>Una <strong>matriz de adyacencia</strong> es una matriz bidimensional M de tamaño V×V, donde M[i][j] = 1 si existe una arista entre el vértice i y el vértice j, y M[i][j] = 0 en caso contrario. Para grafos ponderados, M[i][j] contiene el peso de la arista.</p>
+
+                    <h3>Estructura</h3>
+                    <p>Se crea una matriz cuadrada donde el índice de fila representa el vértice de origen y el índice de columna representa el vértice de destino.</p>
+
+                    <div class="code-block">
+                        <h4>Ejemplo en Python:</h4>
+                        <pre><code># Matriz de adyacencia
+# Suponiendo que A=0, B=1, C=2, D=3, E=4
+matrix = [
+    [0, 1, 1, 0, 0],  # A
+    [1, 0, 1, 1, 0],  # B
+    [1, 1, 0, 1, 0],  # C
+    [0, 1, 1, 0, 1],  # D
+    [0, 0, 0, 1, 0]   # E
+]
+
+# Verificar si existe arista entre A (0) y B (1)
+print(matrix[0][1])  # Output: 1
+
+# Verificar si existe arista entre A (0) y D (3)
+print(matrix[0][3])  # Output: 0</code></pre>
+                    </div>
+
+                    <h3>Ventajas</h3>
+                    <ul>
+                        <li>✅ <strong>Consulta rápida de aristas:</strong> Verificar si existe una arista (i,j) es O(1)</li>
+                        <li>✅ <strong>Acceso uniforme:</strong> El tiempo de acceso es predecible y constante</li>
+                        <li>✅ <strong>Simple de implementar:</strong> Fácil de entender y manipular</li>
+                        <li>✅ <strong>Ideal para grafos densos:</strong> Eficiente cuando el número de aristas es grande</li>
+                    </ul>
+
+                    <h3>Desventajas</h3>
+                    <ul>
+                        <li>❌ <strong>Uso ineficiente de espacio:</strong> Requiere O(V²) espacio incluso si hay pocas aristas</li>
+                        <li>❌ <strong>Iteración lenta:</strong> Recorrer todos los vecinos requiere examinar toda una fila, O(V)</li>
+                        <li>❌ <strong>Problemas con grafos grandes y dispersos:</strong> Mucho desperdicio de memoria</li>
+                    </ul>
+
+                    <h3>Complejidad</h3>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Operación</th>
+                                <th>Complejidad Temporal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Insertar vértice</td>
+                                <td>O(V²)</td>
+                            </tr>
+                            <tr>
+                                <td>Insertar arista</td>
+                                <td>O(1)</td>
+                            </tr>
+                            <tr>
+                                <td>Eliminar arista</td>
+                                <td>O(1)</td>
+                            </tr>
+                            <tr>
+                                <td>Verificar adyacencia</td>
+                                <td>O(1)</td>
+                            </tr>
+                            <tr>
+                                <td>Obtener todos los vecinos</td>
+                                <td>O(V)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="article__section">
+                    <h2>Comparación Visual</h2>
+                    <p>A continuación, se muestra el mismo grafo representado de ambas formas:</p>
+
+                    <div class="canvas-container">
+                        <canvas id="comparisonCanvas" width="700" height="450"></canvas>
+                        <p class="canvas-description">Comparación: Lista de Adyacencia vs Matriz de Adyacencia</p>
+                    </div>
+                </section>
+
+                <section class="article__section">
+                    <h2>¿Cuál Usar?</h2>
+                    <div class="comparison-table-full">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Criterio</th>
+                                    <th>Lista de Adyacencia</th>
+                                    <th>Matriz de Adyacencia</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Espacio</strong></td>
+                                    <td>O(V + E) - Mejor para grafos dispersos</td>
+                                    <td>O(V²) - Peor para grafos dispersos</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Consultar arista</strong></td>
+                                    <td>O(grado) - Requiere búsqueda</td>
+                                    <td>O(1) - Acceso directo</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Iterar vecinos</strong></td>
+                                    <td>O(grado) - Rápido</td>
+                                    <td>O(V) - Lento</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Insertar/Eliminar arista</strong></td>
+                                    <td>O(1) típicamente</td>
+                                    <td>O(1)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ideal para...</strong></td>
+                                    <td>Grafos grandes y dispersos</td>
+                                    <td>Grafos densos o pequeños</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ejemplo</strong></td>
+                                    <td>Red de amigos en Facebook</td>
+                                    <td>Grafo de relaciones en un pequeño grupo</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="article__section">
+                    <h2>Implementación Práctica</h2>
+                    
+                    <h3>Lista de Adyacencia (Python)</h3>
+                    <div class="code-block">
+                        <pre><code>class GraphAdjacency:
+    def __init__(self):
+        self.graph = {}
+    
+    def add_vertex(self, vertex):
+        if vertex not in self.graph:
+            self.graph[vertex] = []
+    
+    def add_edge(self, u, v):
+        if u not in self.graph:
+            self.add_vertex(u)
+        if v not in self.graph:
+            self.add_vertex(v)
+        
+        self.graph[u].append(v)
+        self.graph[v].append(u)  # Para grafo no dirigido
+    
+    def get_neighbors(self, vertex):
+        return self.graph.get(vertex, [])
+    
+    def has_edge(self, u, v):
+        return v in self.graph.get(u, [])</code></pre>
+                    </div>
+
+                    <h3>Matriz de Adyacencia (Python)</h3>
+                    <div class="code-block">
+                        <pre><code>class GraphMatrix:
+    def __init__(self, num_vertices):
+        self.num_vertices = num_vertices
+        self.matrix = [[0] * num_vertices for _ in range(num_vertices)]
+    
+    def add_edge(self, u, v):
+        self.matrix[u][v] = 1
+        self.matrix[v][u] = 1  # Para grafo no dirigido
+    
+    def get_neighbors(self, vertex):
+        return [i for i in range(self.num_vertices) if self.matrix[vertex][i] == 1]
+    
+    def has_edge(self, u, v):
+        return self.matrix[u][v] == 1</code></pre>
+                    </div>
+                </section>
+
+                <section class="article__section">
+                    <h2>Puntos Clave</h2>
+                    <div class="highlight-box">
+                        <ul>
+                            <li>✅ La <strong>lista de adyacencia</strong> es mejor para grafos dispersos (O(V + E) espacio)</li>
+                            <li>✅ La <strong>matriz de adyacencia</strong> es mejor para grafos densos (O(1) para consultar aristas)</li>
+                            <li>✅ La elección depende de los requisitos específicos del problema</li>
+                            <li>✅ En la práctica, la mayoría de los grafos del mundo real son dispersos</li>
+                            <li>✅ La complejidad de las operaciones varía significativamente según la representación</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="article__navigation">
+                    <div class="nav-button nav-button--prev">
+                        <a href="post1.html">← Anterior: Introducción a Grafos</a>
+                    </div>
+                    <div class="nav-button nav-button--next">
+                        <a href="post3.html">Siguiente: Algoritmos de Recorrido →</a>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Blog Técnico de Grafos. Creado por <strong>Fernando López</strong></p>
+            <p>
+                <a href="https://github.com/fernandojoselopez2552" target="_blank" rel="noopener noreferrer">GitHub</a> |
+                <a href="https://github.com/fernandojoselopez2552/blog-grafos" target="_blank" rel="noopener noreferrer">Repositorio</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        function drawComparison() {
+            const canvas = document.getElementById('comparisonCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Limpiar canvas
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Título izquierdo
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 16px Arial';
+            ctx.fillText('Lista de Adyacencia', 50, 25);
+            
+            // Título derecho
+            ctx.fillText('Matriz de Adyacencia', 380, 25);
+            
+            // ===== LISTA DE ADYACENCIA =====
+            const listY = 50;
+            const listEntries = [
+                'A: [B, C]',
+                'B: [A, C, D]',
+                'C: [A, B, D]',
+                'D: [B, C, E]',
+                'E: [D]'
+            ];
+            
+            ctx.font = '13px monospace';
+            ctx.fillStyle = '#2c3e50';
+            listEntries.forEach((entry, i) => {
+                ctx.fillText(entry, 50, listY + (i + 1) * 30);
+            });
+            
+            // Grafo visual izquierdo
+            const graphY = 200;
+            const nodes = {
+                'A': { x: 80, y: graphY },
+                'B': { x: 120, y: graphY + 60 },
+                'C': { x: 140, y: graphY },
+                'D': { x: 180, y: graphY + 60 },
+                'E': { x: 220, y: graphY }
+            };
+            
+            // Dibujar aristas
+            const edges = [['A', 'B'], ['B', 'C'], ['B', 'D'], ['C', 'D'], ['D', 'E'], ['A', 'C']];
+            ctx.strokeStyle = '#3498db';
+            ctx.lineWidth = 2;
+            edges.forEach(([start, end]) => {
+                const s = nodes[start];
+                const e = nodes[end];
+                ctx.beginPath();
+                ctx.moveTo(s.x, s.y);
+                ctx.lineTo(e.x, e.y);
+                ctx.stroke();
+            });
+            
+            // Dibujar nodos
+            Object.entries(nodes).forEach(([label, pos]) => {
+                ctx.fillStyle = '#3498db';
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, 15, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.strokeStyle = '#2980b9';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 12px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(label, pos.x, pos.y);
+            });
+            
+            // ===== MATRIZ DE ADYACENCIA =====
+            const matrixX = 380;
+            const cellSize = 40;
+            
+            // Etiquetas de columna
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 12px Arial';
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+            labels.forEach((label, i) => {
+                ctx.textAlign = 'center';
+                ctx.fillText(label, matrixX + 30 + i * cellSize, 50);
+            });
+            
+            // Etiquetas de fila
+            labels.forEach((label, i) => {
+                ctx.textAlign = 'center';
+                ctx.fillText(label, matrixX - 15, 75 + i * cellSize);
+            });
+            
+            // Matriz
+            const matrix = [
+                [0, 1, 1, 0, 0],
+                [1, 0, 1, 1, 0],
+                [1, 1, 0, 1, 0],
+                [0, 1, 1, 0, 1],
+                [0, 0, 0, 1, 0]
+            ];
+            
+            ctx.font = '14px Arial';
+            matrix.forEach((row, i) => {
+                row.forEach((val, j) => {
+                    const x = matrixX + 30 + j * cellSize;
+                    const y = 75 + i * cellSize;
+                    
+                    // Dibujar celda
+                    ctx.strokeStyle = '#95a5a6';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(x - cellSize/2, y - cellSize/2, cellSize, cellSize);
+                    
+                    // Rellenar si hay arista
+                    if (val === 1) {
+                        ctx.fillStyle = '#e8f4f8';
+                        ctx.fillRect(x - cellSize/2, y - cellSize/2, cellSize, cellSize);
+                    }
+                    
+                    // Número
+                    ctx.fillStyle = '#2c3e50';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(val, x, y);
+                });
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', drawComparison);
+    </script>
+</body>
+</html>

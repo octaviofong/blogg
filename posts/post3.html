@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algoritmos Fundamentales de Recorrido - Blog Técnico</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">📊 Grafos en Ciencia de Datos</h1>
+            <p class="header__subtitle">Explora la estructura de datos fundamental en algoritmos y análisis de redes</p>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul class="navbar__menu">
+                <li><a href="../index.html" class="navbar__link">Inicio</a></li>
+                <li><a href="post1.html" class="navbar__link">Introducción</a></li>
+                <li><a href="post2.html" class="navbar__link">Representación</a></li>
+                <li><a href="post3.html" class="navbar__link active">Algoritmos</a></li>
+            </ul>
+            <button class="navbar__toggle" id="menuToggle">☰</button>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="container">
+            <article class="article">
+                <header class="article__header">
+                    <h1>Algoritmos Fundamentales de Recorrido</h1>
+                    <p class="article__meta">📅 Publicado el 3 de diciembre de 2025 • 📖 Lectura: 12 minutos • 🏷️ Intermedio</p>
+                </header>
+
+                <section class="article__section">
+                    <h2>Introducción</h2>
+                    <p>El <strong>recorrido</strong> o <strong>traversal</strong> de un grafo es el proceso de visitar todos los vértices y aristas de forma sistemática. Existen dos algoritmos fundamentales para recorrer grafos:</p>
+                    <ul>
+                        <li><strong>BFS (Breadth-First Search):</strong> Recorrido en amplitud</li>
+                        <li><strong>DFS (Depth-First Search):</strong> Recorrido en profundidad</li>
+                    </ul>
+                    <p>Ambos tienen aplicaciones críticas en búsqueda, resolución de problemas, detección de ciclos, y muchas otras áreas.</p>
+                </section>
+
+                <section class="article__section">
+                    <h2>1. BFS (Breadth-First Search) - Recorrido en Amplitud</h2>
+                    <p>El <strong>BFS</strong> es un algoritmo que recorre el grafo nivel por nivel, comenzando desde un vértice inicial. Utiliza una <strong>cola (queue)</strong> para mantener el orden de exploración.</p>
+
+                    <h3>Cómo Funciona</h3>
+                    <ol>
+                        <li>Comenzar desde un vértice inicial</li>
+                        <li>Marcar el vértice como visitado y agregarlo a la cola</li>
+                        <li>Mientras la cola no esté vacía:
+                            <ul>
+                                <li>Sacar el primer vértice de la cola</li>
+                                <li>Para cada vecino del vértice:
+                                    <ul>
+                                        <li>Si no ha sido visitado, marcarlo como visitado y agregarlo a la cola</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <h3>Pseudocódigo</h3>
+                    <div class="code-block">
+                        <pre><code>function BFS(graph, start):
+    visited = set()
+    queue = Queue()
+    
+    visited.add(start)
+    queue.enqueue(start)
+    
+    while queue is not empty:
+        vertex = queue.dequeue()
+        print(vertex)
+        
+        for neighbor in graph[vertex]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.enqueue(neighbor)</code></pre>
+                    </div>
+
+                    <h3>Implementación en Python</h3>
+                    <div class="code-block">
+                        <pre><code>from collections import deque
+
+def bfs(graph, start):
+    visited = set()
+    queue = deque()
+    
+    visited.add(start)
+    queue.append(start)
+    
+    result = []
+    
+    while queue:
+        vertex = queue.popleft()
+        result.append(vertex)
+        
+        for neighbor in graph[vertex]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+    
+    return result
+
+# Usar la función
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'C', 'D'],
+    'C': ['A', 'B', 'D'],
+    'D': ['B', 'C', 'E'],
+    'E': ['D']
+}
+
+print(bfs(graph, 'A'))  # Output: ['A', 'B', 'C', 'D', 'E']</code></pre>
+                    </div>
+
+                    <h3>Características</h3>
+                    <ul>
+                        <li>✅ <strong>Encuentra el camino más corto:</strong> BFS garantiza encontrar el camino más corto en grafos sin pesos</li>
+                        <li>✅ <strong>Complejidad:</strong> O(V + E), donde V es el número de vértices y E es el número de aristas</li>
+                        <li>✅ <strong>Espacio:</strong> O(V) para la cola</li>
+                        <li>✅ <strong>Orden:</strong> Recorre nivel por nivel</li>
+                        <li>✅ <strong>Estructura de datos:</strong> Utiliza una cola (FIFO)</li>
+                    </ul>
+
+                    <h3>Aplicaciones</h3>
+                    <ul>
+                        <li>🔍 Buscar el camino más corto en un grafo sin pesos</li>
+                        <li>🔍 Detectar componentes conectadas</li>
+                        <li>🔍 Análisis de redes sociales (amigos de amigos)</li>
+                        <li>🔍 Búsqueda de niveles (exploración por capas)</li>
+                    </ul>
+                </section>
+
+                <section class="article__section">
+                    <h2>2. DFS (Depth-First Search) - Recorrido en Profundidad</h2>
+                    <p>El <strong>DFS</strong> es un algoritmo que recorre el grafo explorando lo más profundo posible antes de retroceder. Utiliza una <strong>pila (stack)</strong> o <strong>recursión</strong> para mantener el orden de exploración.</p>
+
+                    <h3>Cómo Funciona</h3>
+                    <ol>
+                        <li>Comenzar desde un vértice inicial</li>
+                        <li>Marcar el vértice como visitado</li>
+                        <li>Para cada vecino del vértice:
+                            <ul>
+                                <li>Si no ha sido visitado, recursivamente hacer DFS en ese vecino</li>
+                            </ul>
+                        </li>
+                    </ol>
+
+                    <h3>Pseudocódigo Recursivo</h3>
+                    <div class="code-block">
+                        <pre><code>function DFS(graph, vertex, visited):
+    visited.add(vertex)
+    print(vertex)
+    
+    for neighbor in graph[vertex]:
+        if neighbor not in visited:
+            DFS(graph, neighbor, visited)
+
+# Llamada inicial
+visited = set()
+DFS(graph, 'A', visited)</code></pre>
+                    </div>
+
+                    <h3>Implementación en Python (Iterativa)</h3>
+                    <div class="code-block">
+                        <pre><code>def dfs_iterative(graph, start):
+    visited = set()
+    stack = [start]
+    
+    result = []
+    
+    while stack:
+        vertex = stack.pop()
+        
+        if vertex not in visited:
+            visited.add(vertex)
+            result.append(vertex)
+            
+            # Agregar vecinos a la pila en orden inverso
+            for neighbor in reversed(graph[vertex]):
+                if neighbor not in visited:
+                    stack.append(neighbor)
+    
+    return result
+
+# Usar la función
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'C', 'D'],
+    'C': ['A', 'B', 'D'],
+    'D': ['B', 'C', 'E'],
+    'E': ['D']
+}
+
+print(dfs_iterative(graph, 'A'))  # Output: ['A', 'B', 'C', 'D', 'E']</code></pre>
+                    </div>
+
+                    <h3>Características</h3>
+                    <ul>
+                        <li>✅ <strong>Explora profundamente:</strong> Continúa en una rama hasta el final antes de retroceder</li>
+                        <li>✅ <strong>Complejidad:</strong> O(V + E), igual que BFS</li>
+                        <li>✅ <strong>Espacio:</strong> O(h) donde h es la altura del grafo (menos espacio en promedio que BFS)</li>
+                        <li>✅ <strong>Orden:</strong> Recorre profundidad por profundidad</li>
+                        <li>✅ <strong>Estructura de datos:</strong> Utiliza una pila (LIFO) o recursión</li>
+                    </ul>
+
+                    <h3>Aplicaciones</h3>
+                    <ul>
+                        <li>🔍 Detectar ciclos en un grafo</li>
+                        <li>🔍 Ordenamiento topológico</li>
+                        <li>🔍 Encontrar componentes fuertemente conectadas</li>
+                        <li>🔍 Búsqueda de rutas en laberintos</li>
+                        <li>🔍 Resolver problemas de backtracking</li>
+                    </ul>
+                </section>
+
+                <section class="article__section">
+                    <h2>Comparación BFS vs DFS</h2>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Aspecto</th>
+                                <th>BFS</th>
+                                <th>DFS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Estructura de datos</strong></td>
+                                <td>Cola (Queue)</td>
+                                <td>Pila (Stack) o Recursión</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Orden de exploración</strong></td>
+                                <td>Nivel por nivel</td>
+                                <td>Profundidad por profundidad</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Camino más corto</strong></td>
+                                <td>✅ Sí (en grafos sin pesos)</td>
+                                <td>❌ No</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Detectar ciclos</strong></td>
+                                <td>Posible</td>
+                                <td>✅ Mejor</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Complejidad temporal</strong></td>
+                                <td>O(V + E)</td>
+                                <td>O(V + E)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Complejidad espacial</strong></td>
+                                <td>O(V) (cola)</td>
+                                <td>O(h) (altura)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Uso ideal</strong></td>
+                                <td>Caminos más cortos, capas</td>
+                                <td>Ciclos, topológico, backtracking</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="article__section">
+                    <h2>Visualización: BFS vs DFS</h2>
+                    <p>A continuación, se muestra cómo BFS y DFS recorren el mismo grafo de manera diferente:</p>
+                    
+                    <div class="canvas-container">
+                        <canvas id="traversalCanvas" width="700" height="500"></canvas>
+                        <p class="canvas-description">Comparación de recorridos: BFS (arriba) vs DFS (abajo)</p>
+                    </div>
+                </section>
+
+                <section class="article__section">
+                    <h2>Ejemplo Práctico: Detección de Ciclos</h2>
+                    <p>Una aplicación práctica es detectar si un grafo contiene ciclos usando DFS:</p>
+                    
+                    <div class="code-block">
+                        <pre><code>def has_cycle(graph):
+    def dfs_cycle(vertex, visited, rec_stack):
+        visited.add(vertex)
+        rec_stack.add(vertex)
+        
+        for neighbor in graph[vertex]:
+            if neighbor not in visited:
+                if dfs_cycle(neighbor, visited, rec_stack):
+                    return True
+            elif neighbor in rec_stack:
+                return True
+        
+        rec_stack.remove(vertex)
+        return False
+    
+    visited = set()
+    for vertex in graph:
+        if vertex not in visited:
+            if dfs_cycle(vertex, visited, set()):
+                return True
+    
+    return False
+
+# Grafo con ciclo
+graph_with_cycle = {
+    'A': ['B'],
+    'B': ['C'],
+    'C': ['A']
+}
+
+print(has_cycle(graph_with_cycle))  # Output: True</code></pre>
+                    </div>
+                </section>
+
+                <section class="article__section">
+                    <h2>Complejidad Temporal y Espacial</h2>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Algoritmo</th>
+                                <th>Tiempo</th>
+                                <th>Espacio</th>
+                                <th>Caso Mejor</th>
+                                <th>Caso Peor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>BFS</strong></td>
+                                <td>O(V + E)</td>
+                                <td>O(V)</td>
+                                <td>O(1)</td>
+                                <td>O(V)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DFS</strong></td>
+                                <td>O(V + E)</td>
+                                <td>O(h)</td>
+                                <td>O(1)</td>
+                                <td>O(V)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><strong>Nota:</strong> V = vértices, E = aristas, h = altura del grafo</p>
+                </section>
+
+                <section class="article__section">
+                    <h2>Puntos Clave</h2>
+                    <div class="highlight-box">
+                        <ul>
+                            <li>✅ <strong>BFS</strong> usa una cola y recorre nivel por nivel - ideal para encontrar caminos más cortos</li>
+                            <li>✅ <strong>DFS</strong> usa una pila/recursión y explora profundamente - ideal para detectar ciclos</li>
+                            <li>✅ Ambos tienen complejidad O(V + E)</li>
+                            <li>✅ La elección depende del problema específico que necesites resolver</li>
+                            <li>✅ Estos son los cimientos para algoritmos más complejos como Dijkstra, A*, etc.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="article__navigation">
+                    <div class="nav-button nav-button--prev">
+                        <a href="post2.html">← Anterior: Representación de Grafos</a>
+                    </div>
+                    <div class="nav-button nav-button--next">
+                        <a href="../index.html">Volver a Inicio</a>
+                    </div>
+                </section>
+            </article>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Blog Técnico de Grafos. Creado por <strong>Fernando López</strong></p>
+            <p>
+                <a href="https://github.com/fernandojoselopez2552" target="_blank" rel="noopener noreferrer">GitHub</a> |
+                <a href="https://github.com/fernandojoselopez2552/blog-grafos" target="_blank" rel="noopener noreferrer">Repositorio</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        function drawTraversal() {
+            const canvas = document.getElementById('traversalCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Limpiar canvas
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Título BFS
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 16px Arial';
+            ctx.fillText('BFS (Breadth-First Search) - Recorrido: A → B → C → D → E', 50, 25);
+            
+            // Posiciones de nodos para BFS
+            const nodesBFS = {
+                'A': { x: 100, y: 100 },
+                'B': { x: 200, y: 150 },
+                'C': { x: 300, y: 100 },
+                'D': { x: 350, y: 250 },
+                'E': { x: 450, y: 180 }
+            };
+            
+            const edges = [['A', 'B'], ['B', 'C'], ['B', 'D'], ['C', 'D'], ['D', 'E'], ['A', 'C']];
+            const bfsOrder = ['A', 'B', 'C', 'D', 'E'];
+            
+            // Dibujar aristas BFS
+            ctx.strokeStyle = '#95a5a6';
+            ctx.lineWidth = 2;
+            edges.forEach(([start, end]) => {
+                const s = nodesBFS[start];
+                const e = nodesBFS[end];
+                ctx.beginPath();
+                ctx.moveTo(s.x, s.y);
+                ctx.lineTo(e.x, e.y);
+                ctx.stroke();
+            });
+            
+            // Dibujar nodos BFS con números de visita
+            bfsOrder.forEach((label, index) => {
+                const pos = nodesBFS[label];
+                
+                // Círculo del nodo
+                ctx.fillStyle = '#3498db';
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, 25, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.strokeStyle = '#2980b9';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                // Número de visita
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 14px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(label, pos.x, pos.y - 8);
+                
+                ctx.font = 'bold 10px Arial';
+                ctx.fillText(`(${index + 1})`, pos.x, pos.y + 8);
+            });
+            
+            // Cola de BFS
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'normal 12px Arial';
+            ctx.fillText('Cola BFS: A → B, C → D → E →', 50, 300);
+            
+            // ===== DFS =====
+            const dfsY = 350;
+            
+            // Título DFS
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'bold 16px Arial';
+            ctx.fillText('DFS (Depth-First Search) - Recorrido: A → B → D → E → C', 50, dfsY - 40);
+            
+            // Posiciones de nodos para DFS
+            const nodesDFS = {
+                'A': { x: 100, y: dfsY + 50 },
+                'B': { x: 200, y: dfsY + 100 },
+                'C': { x: 300, y: dfsY + 50 },
+                'D': { x: 350, y: dfsY + 200 },
+                'E': { x: 450, y: dfsY + 130 }
+            };
+            
+            const dfsOrder = ['A', 'B', 'D', 'E', 'C'];
+            
+            // Dibujar aristas DFS
+            ctx.strokeStyle = '#95a5a6';
+            ctx.lineWidth = 2;
+            edges.forEach(([start, end]) => {
+                const s = nodesDFS[start];
+                const e = nodesDFS[end];
+                ctx.beginPath();
+                ctx.moveTo(s.x, s.y);
+                ctx.lineTo(e.x, e.y);
+                ctx.stroke();
+            });
+            
+            // Dibujar nodos DFS con números de visita
+            dfsOrder.forEach((label, index) => {
+                const pos = nodesDFS[label];
+                
+                // Círculo del nodo
+                ctx.fillStyle = '#e74c3c';
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, 25, 0, 2 * Math.PI);
+                ctx.fill();
+                
+                ctx.strokeStyle = '#c0392b';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                
+                // Número de visita
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 14px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(label, pos.x, pos.y - 8);
+                
+                ctx.font = 'bold 10px Arial';
+                ctx.fillText(`(${index + 1})`, pos.x, pos.y + 8);
+            });
+            
+            // Pila de DFS
+            ctx.fillStyle = '#2c3e50';
+            ctx.font = 'normal 12px Arial';
+            ctx.fillText('Pila DFS: A → B → D → E → C', 50, dfsY + 350);
+        }
+        
+        document.addEventListener('DOMContentLoaded', drawTraversal);
+    </script>
+</body>
+</html>
